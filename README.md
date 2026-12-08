@@ -34,3 +34,14 @@ MusicBrainz asks API clients to include contact info, so set
 | GET | `/api/me/albums` | ✓ | albums you've rated, with your average |
 
 Send the token as `Authorization: Bearer <token>`.
+
+## Frontend (`frontend/`)
+
+React + Vite + TypeScript. Bare-bones and functional, with no styling yet.
+
+```
+cd frontend
+npm install      # first time only
+npm run dev      # http://localhost:5173
+```
+The backend must be running on port 8080. The Vite dev server forwards `/api/*` to it.
