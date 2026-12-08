@@ -1,13 +1,13 @@
 package com.rubiocam.rate_fm;
 
 import org.junit.jupiter.api.Test;
-import org.springframework.boot.test.context.SpringBootTest;
 
-@SpringBootTest
-class RateFmApplicationTests {
+import com.rubiocam.rate_fm.support.IntegrationTest;
+
+class RateFmApplicationTests extends IntegrationTest {
 
     @Test
-    void contextLoads() {
+    void contextLoadsAndMigrationsApply() {
+        // Fails if Flyway migrations don't match the JPA entities (ddl-auto: validate)
     }
-
 }
