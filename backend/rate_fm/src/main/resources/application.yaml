@@ -1,3 +1,27 @@
 spring:
   application:
     name: rate_fm
+  datasource:
+    url: ${DB_URL:jdbc:postgresql://localhost:5432/ratefm}
+    username: ${DB_USERNAME:ratefm}
+    password: ${DB_PASSWORD:ratefm}
+  mvc:
+    problemdetails:
+      enabled: true
+  jpa:
+    open-in-view: false
+    hibernate:
+      ddl-auto: validate
+
+rate-fm:
+  jwt:
+    # Must be at least 32 bytes. Set JWT_SECRET in any real environment.
+    secret: ${JWT_SECRET:dev-only-secret-change-me-0123456789abcdef}
+    ttl: 7d
+  musicbrainz:
+    base-url: https://musicbrainz.org/ws/2
+    # MusicBrainz asks clients to identify themselves: "app/version ( contact )"
+    user-agent: ${MUSICBRAINZ_USER_AGENT:rate.fm/0.0.1}
+    min-interval: 1100ms
+  cors:
+    allowed-origins: ${CORS_ORIGINS:http://localhost:5173}
